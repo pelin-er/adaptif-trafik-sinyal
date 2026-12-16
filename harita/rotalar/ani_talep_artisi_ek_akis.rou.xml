@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <flow id="ek_akis" begin="600" end="1200" vehsPerHour="900" from="200976551#32" to="122584319#0" departLane="best" departSpeed="max"/>
+</routes>

@@ -1,0 +1,7 @@
+# Bilgisayarımızda (Docker dışında) çalışan betikler için:
+# harita/*.py ve experiments/*.py
+pyyaml
+requests
+pandas
+matplotlib
+sumolib==1.21.0

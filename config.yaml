@@ -1,0 +1,94 @@
+harita:
+  bbox: [29.9365, 40.7630, 29.9450, 40.7705]
+  osm_dosyasi: harita/osm/bolge.osm
+  net_dosyasi: harita/ag.net.xml
+  plan_dosyasi: harita/planlar.add.xml
+  rota_klasoru: harita/rotalar
+
+# Kontrol edeceğimiz kavşakların id'leri.
+kavsaklar:
+  - cluster_1295374310_4883615017_6520929986_9585907953          # Cumhuriyet Blv. - Hafız Binbaşı Cad.
+  - cluster_5696237808_5696237810                                # Şehit Rafet Karacan Blv.
+  - "cluster_11578482507_1369372614_1369372642_1369372656_#6more"  # Turan Güneş Cad. - Gazanfer Bilge Blv.
+
+simulasyon:
+  sure: 1800           
+  adim_suresi: 1.0    
+  adim_bekleme: 0.2     
+  baslangic_plani: orta 
+  teleport_suresi: 120 
+
+kafka:
+  ham_veri_topic: trafik.ham_veri          
+  metrik_topic: trafik.kavsak_metrikleri  
+  karar_grubu: karar-servisi               
+
+spark:
+  pencere_suresi: "6 seconds"
+  watermark: "2 seconds"
+  tetikleme_araligi: "2 seconds"
+  checkpoint_klasoru: /tmp/spark_checkpoint
+
+# --- Karar servisi ---
+karar:
+  # Kavşak başına toplam kuyruk (duran araç sayısı) ve ortalama doluluk (%) eşikleri.
+  # Değer "orta" eşiğini geçerse ORTA, "yuksek" eşiğini geçerse YUKSEK yoğunluk.
+  esikler:
+    kuyruk:
+      orta: 6
+      yuksek: 14
+    doluluk:
+      orta: 35
+      yuksek: 50
+  histerezis_orani: 0.25
+  ardisik_pencere_artis: 2  
+  ardisik_pencere_azalis: 3 
+  min_kontrol_araligi: 90   
+  seviye_plan:               # hangi yoğunlukta hangi sinyal planı (programID) açılacak
+    DUSUK: dusuk
+    ORTA: orta
+    YUKSEK: yuksek
+
+# --- Alternatif sinyal planları ---
+planlar:
+  dusuk: 0.7    # kısa devre süresi: az trafikte bekleme azalsın
+  orta: 1.0     # varsayılan plan 
+  yuksek: 1.6   # uzun devre süresi: yoğun trafikte kayıp zaman azalsın, kapasite artsın
+  min_yesil: 8  # hiçbir yeşil faz bundan kısa olmasın 
+
+# --- Trafik talebi ve senaryolar ---
+talep:
+  temel_periyot: 1.4   
+  fringe_faktor: 10   
+  min_mesafe: 200  
+
+senaryolar:
+  normal:
+    aciklama: "Normal akış"
+    talep_carpani: 1.0
+
+  ani_talep_artisi:
+    aciklama: "Belirli bir yönde ani talep artışı"
+    talep_carpani: 1.2
+    ek_akis:
+      baslangic: 600    
+      bitis: 1200
+      arac_saat: 900    
+      nereden: "200976551#32"   # Cumhuriyet Bulvarı girişi
+      nereye: "122584319#0"      # Gazanfer Bilge Bulvarı çıkışı
+
+  kapasite_azalmasi:
+    aciklama: "Orta kavşağa giden yolda tek şerit kapasite azalması (kaza/yol çalışması)"
+    talep_carpani: 1.25
+    darbogaz:
+      baslangic: 500
+      bitis: 1300
+      yavas_hiz: 1.5     
+      serit: ""          # boşsa orta kavşağın ilk kontrol edilen şeridi seçilir
+
+# --- Deney ayarları ---
+deney:
+  senaryolar: [normal, ani_talep_artisi, kapasite_azalmasi]
+  modlar: [sabit, adaptif]
+  seedler: [1, 2, 3]
+  sonuc_klasoru: experiments/sonuclar

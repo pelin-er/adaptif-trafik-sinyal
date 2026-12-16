@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# SUMO ara dosyaları ve koşu çıktıları
+*.trips.xml
+ciktilar/
+
+# Büyük OSM ham dosyası 
+harita/osm/*.osm
+
+# Deney sonuçları rapora koymak için
+experiments/sonuclar/*.tmp
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

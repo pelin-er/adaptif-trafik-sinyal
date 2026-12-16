@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- plan_uret.py ile üretildi: dusuk / orta / yuksek planları -->
+<additional>
+    <tlLogic id="cluster_1295374310_4883615017_6520929986_9585907953" type="static" programID="dusuk" offset="0">
+        <phase duration="29" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="29" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_1295374310_4883615017_6520929986_9585907953" type="static" programID="orta" offset="0">
+        <phase duration="42" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="42" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_1295374310_4883615017_6520929986_9585907953" type="static" programID="yuksek" offset="0">
+        <phase duration="67" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="67" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_5696237808_5696237810" type="static" programID="dusuk" offset="0">
+        <phase duration="27" state="Grr"/>
+        <phase duration="6" state="yrr"/>
+        <phase duration="27" state="rGG"/>
+        <phase duration="6" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_5696237808_5696237810" type="static" programID="orta" offset="0">
+        <phase duration="39" state="Grr"/>
+        <phase duration="6" state="yrr"/>
+        <phase duration="39" state="rGG"/>
+        <phase duration="6" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_5696237808_5696237810" type="static" programID="yuksek" offset="0">
+        <phase duration="62" state="Grr"/>
+        <phase duration="6" state="yrr"/>
+        <phase duration="62" state="rGG"/>
+        <phase duration="6" state="ryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_11578482507_1369372614_1369372642_1369372656_#6more" type="static" programID="dusuk" offset="0">
+        <phase duration="27" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="6" state="yyyyrrrryyyyrrrr"/>
+        <phase duration="27" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="6" state="rrrryyyyrrrryyyy"/>
+    </tlLogic>
+    <tlLogic id="cluster_11578482507_1369372614_1369372642_1369372656_#6more" type="static" programID="orta" offset="0">
+        <phase duration="39" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="6" state="yyyyrrrryyyyrrrr"/>
+        <phase duration="39" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="6" state="rrrryyyyrrrryyyy"/>
+    </tlLogic>
+    <tlLogic id="cluster_11578482507_1369372614_1369372642_1369372656_#6more" type="static" programID="yuksek" offset="0">
+        <phase duration="62" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="6" state="yyyyrrrryyyyrrrr"/>
+        <phase duration="62" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="6" state="rrrryyyyrrrryyyy"/>
+    </tlLogic>
+</additional>
