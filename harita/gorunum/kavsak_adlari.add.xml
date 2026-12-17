@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional>
+    <poi id="kavsak_1" type="Cumhuriyet Blv." color="220,50,47" layer="10" x="196.70" y="270.61"/>
+    <poi id="kavsak_2" type="Ş. Rafet Karacan Blv." color="220,50,47" layer="10" x="420.38" y="306.45"/>
+    <poi id="kavsak_3" type="Turan Güneş Cad." color="220,50,47" layer="10" x="337.50" y="654.23"/>
+    <WAUT id="baslangic" refTime="0" startProg="orta"/>
+    <wautJunction wautID="baslangic" junctionID="cluster_1295374310_4883615017_6520929986_9585907953"/>
+    <wautJunction wautID="baslangic" junctionID="cluster_5696237808_5696237810"/>
+    <wautJunction wautID="baslangic" junctionID="cluster_11578482507_1369372614_1369372642_1369372656_#6more"/>
+</additional>

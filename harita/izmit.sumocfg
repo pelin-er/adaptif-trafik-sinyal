@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Haritayı görsel olarak izlemek için: sumo-gui -c harita/izmit.sumocfg
+     Burada adaptif kontrol çalışmıyor, sadece trafik görünüyor. -->
+<configuration>
+    <input>
+        <net-file value="ag.net.xml"/>
+        <route-files value="rotalar/normal_seed1.rou.xml"/>
+        <additional-files value="planlar.add.xml,gorunum/binalar.add.xml,gorunum/kavsak_adlari.add.xml"/>
+    </input>
+    <time>
+        <end value="1800"/>
+        <!-- kısa adım: araçlar ekranda daha akıcı hareket ediyor -->
+        <step-length value="0.2"/>
+    </time>
+    <processing>
+        <time-to-teleport value="120"/>
+    </processing>
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+    <gui_only>
+        <gui-settings-file value="gorunum/gorunum.xml"/>
+    </gui_only>
+</configuration>

@@ -1,0 +1,31 @@
+<!-- sumo-gui görünüm ayarları: renkler, sokak ve kavşak adları, açılış konumu -->
+<viewsettings>
+    <scheme name="izmit">
+        <background backgroundColor="244,241,234" showGrid="0"/>
+        <edges laneEdgeMode="0" laneShowBorders="1" showLinkDecals="1" showLinkRules="1" hideConnectors="1" widthExaggeration="1.20"
+               streetName_show="1" streetName_size="38.00" streetName_color="255,255,255" streetName_constantSize="0">
+            <colorScheme name="uniform">
+                <entry color="88,92,100" name="road"/>
+            </colorScheme>
+        </edges>
+        <!-- vehicleMode 8 = hıza göre renk: kırmızı duruyor, yeşil akıyor -->
+        <vehicles vehicleMode="8" vehicleQuality="2" vehicle_minSize="1.00" vehicle_exaggeration="1.50" vehicle_constantSize="0" showBlinker="1">
+            <colorScheme name="by speed" interpolated="1">
+                <entry color="215,48,39" threshold="0.00"/>
+                <entry color="253,174,60" threshold="4.00"/>
+                <entry color="26,152,80" threshold="10.00"/>
+            </colorScheme>
+        </vehicles>
+        <junctions junctionMode="0" drawShape="1">
+            <colorScheme name="uniform">
+                <entry color="88,92,100"/>
+            </colorScheme>
+        </junctions>
+        <pois poi_exaggeration="2.00" poi_minSize="0.00" poiName_show="0" poiType_show="1" poiType_size="85.00" poiType_color="170,15,15" poiType_constantSize="1"/>
+        <polys poly_minSize="0.00" poly_exaggeration="1.00" polyName_show="0" polyType_show="0"/>
+        <legend showSizeLegend="0"/>
+    </scheme>
+    <!-- 1000 = gerçek hız, 100 = 10 kat hızlı, 0 = olabildiğince hızlı -->
+    <delay value="1000"/>
+    <viewport x="350" y="460" zoom="125"/>
+</viewsettings>

@@ -1,0 +1,17 @@
+<!-- Binaların, parkların ve suların haritadaki renkleri. Listede olmayan her şey atılıyor. -->
+<polygonTypes>
+    <polygonType id="building"              name="bina"     color="216,202,188" layer="-1"/>
+    <polygonType id="amenity.school"        name="okul"     color="240,226,178" layer="-2"/>
+    <polygonType id="amenity.university"    name="okul"     color="240,226,178" layer="-2"/>
+    <polygonType id="amenity.hospital"      name="hastane"  color="245,208,206" layer="-2"/>
+    <polygonType id="amenity.parking"       name="otopark"  color="222,222,226" layer="-2"/>
+    <polygonType id="leisure.park"          name="park"     color="184,220,160" layer="-3"/>
+    <polygonType id="leisure.garden"        name="park"     color="184,220,160" layer="-3"/>
+    <polygonType id="leisure.playground"    name="park"     color="184,220,160" layer="-3"/>
+    <polygonType id="leisure.pitch"         name="saha"     color="150,205,150" layer="-2"/>
+    <polygonType id="landuse.grass"         name="yesil"    color="200,228,178" layer="-4"/>
+    <polygonType id="landuse.forest"        name="agaclik"  color="165,205,145" layer="-4"/>
+    <polygonType id="landuse.cemetery"      name="mezarlik" color="190,212,180" layer="-4"/>
+    <polygonType id="natural.wood"          name="agaclik"  color="165,205,145" layer="-4"/>
+    <polygonType id="natural.water"         name="su"       color="160,200,225" layer="-3"/>
+</polygonTypes>
