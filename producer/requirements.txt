@@ -1,0 +1,6 @@
+eclipse-sumo==1.21.0
+traci==1.21.0
+sumolib==1.21.0
+confluent-kafka==2.6.1
+pyyaml==6.0.2
+requests==2.32.3
