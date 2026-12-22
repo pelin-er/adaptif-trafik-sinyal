@@ -1,0 +1,4 @@
+pyspark==3.5.3
+confluent-kafka==2.6.1
+pyyaml==6.0.2
+requests==2.32.3
