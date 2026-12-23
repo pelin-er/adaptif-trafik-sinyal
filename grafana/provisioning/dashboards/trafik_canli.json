@@ -1,0 +1,1057 @@
+{
+  "uid": "trafik-canli",
+  "title": "Adaptif Trafik - Canlı İzleme",
+  "tags": [
+    "trafik"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-10m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "kosu",
+        "label": "Koşu (son = en yeni)",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "clickhouse"
+        },
+        "query": "SELECT v FROM (SELECT 'son' AS v, now64(3) AS z UNION ALL SELECT run_id AS v, max(zaman) AS z FROM trafik.karar_loglari GROUP BY run_id) ORDER BY z DESC",
+        "definition": "SELECT v FROM (SELECT 'son' AS v, now64(3) AS z UNION ALL SELECT run_id AS v, max(zaman) AS z FROM trafik.karar_loglari GROUP BY run_id) ORDER BY z DESC",
+        "refresh": 2,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "son",
+          "value": "son",
+          "selected": true
+        },
+        "options": []
+      },
+      {
+        "name": "kavsak_adi",
+        "type": "constant",
+        "hide": 2,
+        "query": "multiIf(kavsak_id LIKE 'cluster_1295374310%', 'Cumhuriyet Blv.', kavsak_id LIKE 'cluster_5696237808%', 'Ş. Rafet Karacan Blv.', kavsak_id LIKE 'cluster_11578482507%', 'Turan Güneş Cad.', kavsak_id)",
+        "current": {
+          "text": "multiIf(kavsak_id LIKE 'cluster_1295374310%', 'Cumhuriyet Blv.', kavsak_id LIKE 'cluster_5696237808%', 'Ş. Rafet Karacan Blv.', kavsak_id LIKE 'cluster_11578482507%', 'Turan Güneş Cad.', kavsak_id)",
+          "value": "multiIf(kavsak_id LIKE 'cluster_1295374310%', 'Cumhuriyet Blv.', kavsak_id LIKE 'cluster_5696237808%', 'Ş. Rafet Karacan Blv.', kavsak_id LIKE 'cluster_11578482507%', 'Turan Güneş Cad.', kavsak_id)"
+        },
+        "skipUrlSync": true
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Koşu",
+      "description": "Gösterilen koşunun senaryosu ve kontrol yöntemi",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT concat(any(senaryo), ' / ', any(mod)) AS kosu FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "-"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 22
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Sim. zamanı (sn)",
+      "description": "Son kararın verildiği simülasyon saniyesi",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 7,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT max(sim_zaman) AS sn FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "-",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 32
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Plan değişimi",
+      "description": "Koşu boyunca üç kavşaktaki toplam plan değişikliği (sabit modda 0 olmalı)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 11,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT sum(plan_degisti) AS adet FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "-",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 32
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Ort. uçtan uca gecikme (sn)",
+      "description": "Verinin SUMO'da üretilmesinden kararın uygulanmasına kadar geçen süre, koşu ortalaması",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT avg(gecikme_ms) / 1000 AS sn FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "-",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 32
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Spark kayıt/sn",
+      "description": "Spark'ın saniyede işlediği kayıt, koşu ortalaması",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT avg(kayit_per_sn) AS hiz FROM trafik.sistem_metrikleri WHERE zaman BETWEEN (SELECT min(zaman) FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')) AND (SELECT max(zaman) FROM trafik.karar_loglari WHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu'))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "noValue": "-",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 32
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Kavşakların son durumu",
+      "description": "Her kavşak için karar servisinin en son işlediği pencere",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT ${kavsak_adi:raw} AS \"Kavşak\",\n       transform(argMax(aktif_plan, zaman), ['dusuk', 'orta', 'yuksek'], ['düşük', 'orta', 'yüksek'], '-') AS \"Aktif plan\",\n       transform(argMax(hesaplanan_seviye, zaman), ['DUSUK', 'ORTA', 'YUKSEK'], ['düşük', 'orta', 'yüksek'], '-') AS \"Yoğunluk\",\n       argMax(ort_kuyruk, zaman) AS \"Kuyruk (araç)\",\n       argMax(ort_bekleme, zaman) AS \"Bekleme (sn)\",\n       argMax(ort_doluluk, zaman) AS \"Doluluk (%)\",\n       sum(plan_degisti) AS \"Plan değişimi\"\nFROM trafik.karar_loglari\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu')\nGROUP BY kavsak_id\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Plan değişimi"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 7,
+      "type": "state-timeline",
+      "title": "Aktif sinyal planı",
+      "description": "Renk değiştiği an plan da değişmiştir",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT zaman AS time, ${kavsak_adi:raw} AS kavsak,\n       multiIf(aktif_plan = 'dusuk', 1, aktif_plan = 'orta', 2, 3) AS plan\nFROM trafik.karar_loglari\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(zaman)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__field.labels.kavsak}",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "düşük",
+                  "color": "#1757ac",
+                  "index": 0
+                },
+                "2": {
+                  "text": "orta",
+                  "color": "#338ced",
+                  "index": 1
+                },
+                "3": {
+                  "text": "yüksek",
+                  "color": "#b6d5f8",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "custom": {
+            "fillOpacity": 90,
+            "lineWidth": 0,
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "rowHeight": 0.8,
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Kuyruk uzunluğu (araç)",
+      "description": "Kavşak girişlerinde duran araç sayısı, 6 saniyelik pencere ortalaması",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT pencere_bitis AS time, ${kavsak_adi:raw} AS kavsak, ort_kuyruk AS deger\nFROM trafik.kavsak_metrikleri\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(pencere_bitis)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": 60000,
+            "axisSoftMin": 0
+          },
+          "displayName": "${__field.labels.kavsak}"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Cumhuriyet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Rafet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Turan/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#00a888"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Ortalama bekleme süresi (sn)",
+      "description": "Araç başına ortalama bekleme",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT pencere_bitis AS time, ${kavsak_adi:raw} AS kavsak, ort_bekleme AS deger\nFROM trafik.kavsak_metrikleri\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(pencere_bitis)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": 60000,
+            "axisSoftMin": 0
+          },
+          "displayName": "${__field.labels.kavsak}"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Cumhuriyet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Rafet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Turan/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#00a888"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Doluluk oranı",
+      "description": "Giriş şeritlerinin ortalama doluluğu",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT pencere_bitis AS time, ${kavsak_adi:raw} AS kavsak, ort_doluluk AS deger\nFROM trafik.kavsak_metrikleri\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(pencere_bitis)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": 60000,
+            "axisSoftMin": 0
+          },
+          "displayName": "${__field.labels.kavsak}"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Cumhuriyet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Rafet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Turan/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#00a888"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Ortalama hız",
+      "description": "Kavşak girişlerindeki araçların ortalama hızı. Araç yoksa 0 görünür.",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT pencere_bitis AS time, ${kavsak_adi:raw} AS kavsak, ort_hiz AS deger\nFROM trafik.kavsak_metrikleri\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(pencere_bitis)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "velocityms",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": 60000,
+            "axisSoftMin": 0
+          },
+          "displayName": "${__field.labels.kavsak}"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Cumhuriyet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Rafet/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/Turan/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#00a888"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Karar gecikmesi (sn)",
+      "description": "Uçtan uca gecikme ve bunun Spark'a kadar olan kısmı. Aradaki fark karar servisinde geçen süre.",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "timeseries",
+          "format": 0,
+          "rawSql": "SELECT zaman AS time,\n       gecikme_ms / 1000 AS \"Uçtan uca\",\n       spark_gecikme_ms / 1000 AS \"SUMO - Spark arası\"\nFROM trafik.karar_loglari\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND $__timeFilter(zaman)\nORDER BY time"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": 60000,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uçtan uca"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SUMO - Spark arası"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Plan değişiklikleri",
+      "description": "Karar servisinin yaptığı plan değişiklikleri, en yeni üstte",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT zaman AS \"Saat\", sim_zaman AS \"Sim. zamanı (sn)\", ${kavsak_adi:raw} AS \"Kavşak\", aciklama AS \"Değişiklik\", ort_kuyruk AS \"Kuyruk\"\nFROM trafik.karar_loglari\nWHERE run_id = if('$kosu' = 'son', (SELECT argMax(run_id, zaman) FROM trafik.karar_loglari), '$kosu') AND plan_degisti = 1\nORDER BY zaman DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "noValue": "Plan değişikliği yok"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Saat"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:HH:mm:ss"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sim. zamanı (sn)"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ]
+}

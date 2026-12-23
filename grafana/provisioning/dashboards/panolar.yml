@@ -1,0 +1,10 @@
+# Grafana açılırken bu klasördeki JSON panolarını otomatik yüklüyor.
+apiVersion: 1
+
+providers:
+  - name: trafik
+    type: file
+    allowUiUpdates: true          # arayüzden de düzenleyip denemek için
+    updateIntervalSeconds: 30     # JSON değişirse 30 saniyede bir yeniden okur
+    options:
+      path: /etc/grafana/provisioning/dashboards
