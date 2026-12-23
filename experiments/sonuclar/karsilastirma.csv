@@ -1,0 +1,22 @@
+senaryo,metrik,sabit,adaptif,degisim_yuzde,iyilesme_yuzde
+ani_talep_artisi,Ort. bekleme süresi (sn),31.46,30.63,-2.6,2.6
+ani_talep_artisi,Ort. kuyruk uzunluğu (araç),12.48,11.43,-8.4,8.4
+ani_talep_artisi,Ort. seyahat süresi (sn),144.84,146.23,1.0,-1.0
+ani_talep_artisi,Throughput (araç/saat),2769.33,2782.67,0.5,0.5
+ani_talep_artisi,Ort. hız (m/s),8.95,8.99,0.4,0.4
+ani_talep_artisi,Ort. duruş sayısı,2.64,3.0,13.6,-13.6
+ani_talep_artisi,Ort. zaman kaybı (sn),70.5,71.4,1.3,-1.3
+kapasite_azalmasi,Ort. bekleme süresi (sn),31.78,25.43,-20.0,20.0
+kapasite_azalmasi,Ort. kuyruk uzunluğu (araç),11.32,8.32,-26.5,26.5
+kapasite_azalmasi,Ort. seyahat süresi (sn),145.37,139.39,-4.1,4.1
+kapasite_azalmasi,Throughput (araç/saat),2829.33,2914.0,3.0,3.0
+kapasite_azalmasi,Ort. hız (m/s),8.88,8.98,1.1,1.1
+kapasite_azalmasi,Ort. duruş sayısı,2.49,2.38,-4.5,4.5
+kapasite_azalmasi,Ort. zaman kaybı (sn),70.31,63.48,-9.7,9.7
+normal,Ort. bekleme süresi (sn),18.2,15.35,-15.7,15.7
+normal,Ort. kuyruk uzunluğu (araç),6.87,5.14,-25.2,25.2
+normal,Ort. seyahat süresi (sn),127.39,124.73,-2.1,2.1
+normal,Throughput (araç/saat),2383.33,2380.0,-0.1,-0.1
+normal,Ort. hız (m/s),9.42,9.57,1.6,1.6
+normal,Ort. duruş sayısı,1.43,1.5,4.6,-4.6
+normal,Ort. zaman kaybı (sn),50.08,47.72,-4.7,4.7

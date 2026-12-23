@@ -1,0 +1,7 @@
+senaryo,mod,ort_bekleme_suresi,ort_kuyruk,ort_seyahat_suresi,throughput_saat,ort_hiz,ort_durus_sayisi,ort_zaman_kaybi,ort_gecikme_ms,p95_gecikme_ms,spark_kayit_sn,uretilen_kayit_sn,plan_degisim_sayisi,ort_bekleme_suresi_std,ort_kuyruk_std,ort_seyahat_suresi_std,throughput_saat_std,ort_hiz_std,ort_durus_sayisi_std,ort_zaman_kaybi_std,ort_gecikme_ms_std,p95_gecikme_ms_std,spark_kayit_sn_std,uretilen_kayit_sn_std,plan_degisim_sayisi_std
+ani_talep_artisi,adaptif,30.632,11.432,146.232,2782.667,8.988,3.0,71.397,7129.433,7582.233,62.2,62.2,7.333,2.828,0.488,3.583,61.72,0.133,0.284,3.252,13.022,180.921,0.2,0.265,0.577
+ani_talep_artisi,sabit,31.462,12.476,144.84,2769.333,8.953,2.642,70.496,7183.433,8120.1,62.4,61.7,0.0,0.57,0.385,2.312,83.578,0.149,0.116,1.962,165.497,1181.624,0.2,1.819,0.0
+kapasite_azalmasi,adaptif,25.433,8.322,139.394,2914.0,8.981,2.376,63.482,7103.267,7494.333,62.567,62.333,6.667,4.747,0.876,5.263,56.71,0.147,0.365,5.992,107.279,132.45,0.208,0.289,1.528
+kapasite_azalmasi,sabit,31.776,11.323,145.373,2829.333,8.882,2.488,70.31,7168.5,7525.4,62.4,62.267,0.0,4.831,1.653,5.456,23.352,0.182,0.324,6.024,74.329,202.051,0.346,0.751,0.0
+normal,adaptif,15.345,5.142,124.726,2380.0,9.57,1.498,47.719,7448.267,10528.3,62.133,59.9,3.0,2.037,0.362,4.878,26.153,0.151,0.205,4.095,210.54,2189.502,1.097,0.8,0.0
+normal,sabit,18.198,6.874,127.388,2383.333,9.42,1.433,50.08,8158.5,14753.333,61.233,58.567,0.0,1.478,0.45,2.802,31.07,0.131,0.123,2.526,1358.605,8696.952,0.961,4.332,0.0
